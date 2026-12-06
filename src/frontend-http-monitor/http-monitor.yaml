@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: HTTP Monitor API
-  version: 0.1.0
-  description: 'Review draft for Fall 2026 homework 3 and 4. Shared contract; proposed
-    decisions require TA/instructor agreement. All protected endpoints require Authorization:
-    Bearer <token>. Unknown or non-owned URL IDs return 404.'
+  version: 1.0.0
+  description: 'Shared contract for Fall 2026 homework 3 (frontend) and homework 4 (Go
+    backend). All protected endpoints require Authorization: Bearer <token>. Unknown
+    or non-owned URL IDs return 404.'
 servers:
 - url: http://localhost:4010
   description: Mock server (homework 3)
