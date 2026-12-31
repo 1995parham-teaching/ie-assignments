@@ -23,10 +23,21 @@ Homework is 30% of the course mark and the deadlines are not extended, so an ass
 | [`git`](src/git) | Git fundamentals | Handed out 11 Oct 2026; deadline ۲۶ مهر ۱۴۰۵ | All teaching assistants |
 | [`http`](src/http) | 2 — HTTP | Opens 19 Oct 2026; deadline ۴ آبان ۱۴۰۵; 20 marks; needs the fixes on #7 | Sina Karimi |
 | [`http-hands-on`](src/http-hands-on) | 2 — HTTP | Opens 19 Oct 2026; deadline ۱۱ آبان ۱۴۰۵; 20 marks; needs the fixes on #8 | Sina Karimi |
-| [`backend-morpheus`](src/backend-morpheus) | 7 — Go Programming | Written, needs a term and a deadline | Amirhossein Motaghian |
-| [`backend-http-monitor`](src/backend-http-monitor) | 7 — Go Programming | Written, needs a term and a deadline | Mohammad Hossein Shahbazi |
+| `frontend-http-monitor` (to write) | 3, 4, 5, 6 — HTML, CSS, JavaScript, JSON | Opens ۱۵ آذر ۱۴۰۵ (6 Dec 2026); deadline ۲۹ آذر ۱۴۰۵; see below | Sina Karimi |
+| [`backend-http-monitor`](src/backend-http-monitor) | 7, 9 — Go Programming, Architectures | Opens ۲۹ آذر ۱۴۰۵ (20 Dec 2026); deadline ۲۰ دی ۱۴۰۵; needs the changes on #10 | Mohammad Hossein Shahbazi |
+| [`backend-morpheus`](src/backend-morpheus) | 7 — Go Programming | Not used this term; kept for a later one | — |
 
 Owners are a proposal from the instructor, not an assignment of blame — swap them between yourselves if the split suits you better, and say so on the issue.
+
+## Homework 3 and 4: one project, frontend first
+
+The last two homeworks build one application, the HTTP monitor that [`backend-http-monitor`](src/backend-http-monitor) already describes: users sign up and log in with a JWT, add URLs with an error threshold, and see each URL's daily statistics and its alerts. Homework 3 is its frontend and homework 4 its backend, so by the end every student runs their own dashboard on their own server.
+
+- **The API contract comes first.** Before homework 3 opens, the assistants write one OpenAPI file from the endpoints of `backend-http-monitor` and put it in the repository. Both sheets point to it; it is the only definition of the API.
+- **Homework 3, `frontend-http-monitor`.** A dashboard in plain HTML, CSS and JavaScript, with no libraries or frameworks, as in the midterm: sign-up and login, the list of the user's URLs, a form to add one with its threshold, its daily statistics and its alerts. Students run it against a mock server generated from the OpenAPI file, because the backend does not exist yet.
+- **Homework 4, `backend-http-monitor`.** The existing assignment, changed so that its API matches the OpenAPI file and the student's homework 3 dashboard works against the student's own server, which needs CORS. Docker stays a bonus.
+
+Both sheets must be ready, reviewed and merged by **Sat 13 Dec 2026**: the instructor is away from that day and cannot review later. Each deadline is 23:55 Tehran time, as on Moodle.
 
 ## Before anything is handed out
 
@@ -39,12 +50,10 @@ Both are one-line changes in `src/<name>/main.tex`, and both belong in the same 
 
 ## Gaps
 
-The course runs 3 or 4 projects, and the repository currently covers Git fundamentals, HTTP, and the Go backend. Nothing here follows these lectures:
+The course runs 3 or 4 projects, and the repository covers Git fundamentals, HTTP, and the HTTP monitor's frontend and Go backend. Nothing here follows these lectures:
 
 | Lecture | Note |
 | --- | --- |
-| 3, 4, 5 — HTML, CSS, JavaScript | Frontend assignments were given in earlier semesters but were never part of this repository. |
-| 9 — Web Application Architectures | No assignment. |
 | 10 — Virtualization | No assignment. Docker is covered in a TA session. |
 | 11 — Web Security | No assignment. The topic overlaps [`web-hardening`](https://github.com/1995parham-teaching/is-assignment/tree/main/src/web-hardening) in the security course. |
 
