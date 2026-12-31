@@ -17,10 +17,8 @@ Assignments currently in this repository:
 | [`http`](src/http) | HTTP theory: versions, statefulness, client/server limits |
 | [`http-hands-on`](src/http-hands-on) | Hands-on: a JWT authentication reverse proxy |
 | [`backend-morpheus`](src/backend-morpheus) | Go backend: CRUD, a database, and a secondary ReST API |
-| [`backend-http-monitor`](src/backend-http-monitor) | Go backend: HTTP endpoint monitoring with alerting |
-
-Frontend assignments (HTML, CSS, JavaScript) were given in some semesters but
-are not part of this repository.
+| [`frontend-http-monitor`](src/frontend-http-monitor) | Plain HTML, CSS and JavaScript: the HTTP monitor's dashboard, against a mock server |
+| [`backend-http-monitor`](src/backend-http-monitor) | Backend: the HTTP monitor's server, with JWT, scheduled checks and alerts |
 
 ## Teaching assistants
 

@@ -23,8 +23,8 @@ Homework is 30% of the course mark and the deadlines are not extended, so an ass
 | [`git`](src/git) | Git fundamentals | Handed out 11 Oct 2026; deadline ۲۶ مهر ۱۴۰۵ | All teaching assistants |
 | [`http`](src/http) | 2 — HTTP | Opens 19 Oct 2026; deadline ۴ آبان ۱۴۰۵; 20 marks; needs the fixes on #7 | Sina Karimi |
 | [`http-hands-on`](src/http-hands-on) | 2 — HTTP | Opens 19 Oct 2026; deadline ۱۱ آبان ۱۴۰۵; 20 marks; needs the fixes on #8 | Sina Karimi |
-| `frontend-http-monitor` (to write) | 3, 4, 5, 6 — HTML, CSS, JavaScript, JSON | Opens ۱۵ آذر ۱۴۰۵ (6 Dec 2026); deadline ۲۹ آذر ۱۴۰۵; see below | Sina Karimi |
-| [`backend-http-monitor`](src/backend-http-monitor) | 7, 9 — Go Programming, Architectures | Opens ۲۹ آذر ۱۴۰۵ (20 Dec 2026); deadline ۲۰ دی ۱۴۰۵; needs the changes on #10 | Mohammad Hossein Shahbazi |
+| [`frontend-http-monitor`](src/frontend-http-monitor) | 3, 4, 5, 6 — HTML, CSS, JavaScript, JSON | Handed out 6 Dec 2026; deadline extended to ۶ دی ۱۴۰۵ (27 Dec 2026); 20 marks | Sina Karimi |
+| [`backend-http-monitor`](src/backend-http-monitor) | 7, 9 — Go Programming, Architectures | Handed out 31 Dec 2026; deadline ۲۴ دی ۱۴۰۵ (14 Jan 2027); 20 marks and a bonus of 2 | Mohammad Hossein Shahbazi |
 | [`backend-morpheus`](src/backend-morpheus) | 7 — Go Programming | Not used this term; kept for a later one | — |
 
 Owners are a proposal from the instructor, not an assignment of blame — swap them between yourselves if the split suits you better, and say so on the issue.
@@ -33,20 +33,15 @@ Owners are a proposal from the instructor, not an assignment of blame — swap t
 
 The last two homeworks build one application, the HTTP monitor that [`backend-http-monitor`](src/backend-http-monitor) already describes: users sign up and log in with a JWT, add URLs with an error threshold, and see each URL's daily statistics and its alerts. Homework 3 is its frontend and homework 4 its backend, so by the end every student runs their own dashboard on their own server.
 
-- **The API contract comes first.** Before homework 3 opens, the assistants write one OpenAPI file from the endpoints of `backend-http-monitor` and put it in the repository. Both sheets point to it; it is the only definition of the API.
+- **The API contract comes first.** [`http-monitor.yaml`](src/frontend-http-monitor/http-monitor.yaml) is one OpenAPI file for both homeworks. Both sheets point to it; it is the only definition of the API.
 - **Homework 3, `frontend-http-monitor`.** A dashboard in plain HTML, CSS and JavaScript, with no libraries or frameworks, as in the midterm: sign-up and login, the list of the user's URLs, a form to add one with its threshold, its daily statistics and its alerts. Students run it against a mock server generated from the OpenAPI file, because the backend does not exist yet.
-- **Homework 4, `backend-http-monitor`.** The existing assignment, changed so that its API matches the OpenAPI file and the student's homework 3 dashboard works against the student's own server, which needs CORS. Docker stays a bonus.
+- **Homework 4, `backend-http-monitor`.** The server for the same OpenAPI file. The student's homework 3 dashboard works against the student's own server, which needs CORS. Docker is a bonus.
 
-Both sheets must be ready, reviewed and merged by **Sat 13 Dec 2026**: the instructor is away from that day and cannot review later. Each deadline is 23:55 Tehran time, as on Moodle.
+Each deadline is 23:55 Tehran time, as on Moodle.
 
 ## Before anything is handed out
 
-The four assignments inherited from earlier runs of the course still carry old terms on their cover pages. The new [`git`](src/git) assignment sets `پاییز ۱۴۰۵` and a deadline of `۲۶ مهر ۱۴۰۵`; all teaching assistants share ownership. It contains six written questions worth 20 points, covering Git concepts and scenarios, and sets `\نوشتاری` so its policies speak of answers rather than code.
-
-- **All four carry a stale `\ترم`** — `پاییز ۱۴۰۱` or `بهار ۱۴۰۱`, which is Fall 2022 and Spring 2022. They must all read `پاییز ۱۴۰۵` before a student sees them.
-- **None of them sets `\مهلت`**, so no cover page states a deadline. The instructor sets the dates; the owner puts them in the source.
-
-Both are one-line changes in `src/<name>/main.tex`, and both belong in the same pull request as any other revision the assignment needs.
+A sheet needs `\ترم` for the current term and a `\مهلت` on its cover page before a student sees it. The instructor sets the dates; the owner puts them in the source. `backend-morpheus` still carries `پاییز ۱۴۰۱` and no deadline, because it is not used this term.
 
 ## Gaps
 
