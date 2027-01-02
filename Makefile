@@ -2,7 +2,7 @@
 #
 # Every assignment lives in src/<name>/main.tex and is built into
 # build/<name>.pdf. latexmk runs from src/, because the assignments refer to
-# the class as ../assignment and the class refers to the fonts as ../fonts/;
+# the class as ../assignment and the class refers to the fonts as ../latex/fonts/;
 # both are resolved relative to that directory.
 
 # TeX Live ships its own assignment.cls. TEXINPUTS puts the repository root and

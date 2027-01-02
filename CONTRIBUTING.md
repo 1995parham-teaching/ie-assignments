@@ -18,7 +18,7 @@ If you would rather not install a TeX distribution, use the same image CI uses:
 docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest make
 ```
 
-The fonts live in `fonts/` and are picked up automatically; do not install them
+The fonts live in `latex/fonts/` and are picked up automatically; do not install them
 system-wide.
 
 ## Building
@@ -31,7 +31,7 @@ make clean      # remove build artefacts
 
 Each assignment is written to `build/<assignment-name>.pdf`. `latexmk` runs from
 `src/`, which is why assignments refer to the class as `../assignment` and the
-class refers to the fonts as `../fonts/`. Keep those paths as they are.
+class refers to the fonts as `../latex/fonts/`. Keep those paths as they are.
 
 To build a single assignment while you iterate:
 
@@ -93,7 +93,7 @@ the cover page changes meaning depending on when someone rebuilds the PDF.
 
 ### Common macros
 
-The class loads [XePersian](https://ctan.org/pkg/xepersian) with `localise`, so
+The class loads [XePersian](https://ctan.org/pkg/xepersian) with `localize`, so
 the usual sectioning commands have Persian names:
 
 | Macro | Purpose |
@@ -120,7 +120,7 @@ Code listings are `minted` inside a `latin` environment:
 \برچسب{قطعه‌کد: نمونه‌ای از یک تابع}
 
 \begin{latin}
-\begin{minted}[bgcolor=Black]{go}
+\begin{minted}[]{go}
 func main() {}
 \end{minted}
 \end{latin}

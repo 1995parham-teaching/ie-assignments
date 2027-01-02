@@ -1,26 +1,50 @@
-# Internet Engineering Assignments
+# Internet Engineering assignments
 
-[![build](https://github.com/1995parham-teaching/ie-assignments/actions/workflows/build.yml/badge.svg)](https://github.com/1995parham-teaching/ie-assignments/actions/workflows/build.yml)
+<p align="center">
+  <img src=".github/assets/banner.webp" alt="Internet Engineering assignments: a panda on a stack of papers plugs a browser window into a server" width="880">
+</p>
 
-## Introduction
+<p align="center">
+  <a href="https://github.com/1995parham-teaching/ie-assignments/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/1995parham-teaching/ie-assignments/build.yml?branch=main&style=flat-square&label=ci" alt="ci"></a>
+  <a href="https://github.com/1995parham-teaching/ie-assignments/releases/tag/latest"><img src="https://img.shields.io/badge/PDFs-latest-22c55e?style=flat-square" alt="PDFs"></a>
+  <a href="Makefile"><img src="https://img.shields.io/badge/TeX_Live-2023%2B-3b82f6?style=flat-square" alt="TeX Live 2023+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-f59e0b?style=flat-square" alt="license"></a>
+  <a href="https://github.com/1995parham-teaching/ie-assignments"><img src="https://img.shields.io/github/stars/1995parham-teaching/ie-assignments?style=flat-square&color=a855f7" alt="stars"></a>
+</p>
 
-The Internet Engineering course, as taught by me or Dr. Bakhshi, contains 3 or 4
-projects. Each project contains a programming assignment related to the project
-topic, and sometimes theoretical questions as well. Semesters had different
-conditions, which led to different types of assignments and difficulty.
+The homework of the Internet Engineering course, as taught by me or Dr. Bakhshi. Students learn how the web works by building parts of it. The sheets are in Persian.
 
-Assignments currently in this repository:
+- 📄 **Only want to read?** Every sheet is a PDF in the [latest release](https://github.com/1995parham-teaching/ie-assignments/releases/tag/latest).
+- 🧩 **One project over two homeworks**: first the dashboard of an HTTP monitor, then the server behind it.
+- 🤝 **One contract for both**: an [OpenAPI file](src/frontend-http-monitor/http-monitor.yaml) says what the two sides promise each other.
 
-| Assignment | Topic |
+## 📚 The assignments
+
+| Assignment | What you do |
 | --- | --- |
-| [`git`](src/git) | Git theory and scenarios: history, staging, conflicts, and undoing changes |
-| [`http`](src/http) | HTTP theory: versions, statefulness, client/server limits |
-| [`http-hands-on`](src/http-hands-on) | Hands-on: a JWT authentication reverse proxy |
-| [`backend-morpheus`](src/backend-morpheus) | Go backend: CRUD, a database, and a secondary ReST API |
-| [`frontend-http-monitor`](src/frontend-http-monitor) | Plain HTML, CSS and JavaScript: the HTTP monitor's dashboard, against a mock server |
-| [`backend-http-monitor`](src/backend-http-monitor) | Backend: the HTTP monitor's server, with JWT, scheduled checks and alerts |
+| 🌿 [`git`](src/git) | Theory and real situations: history, staging, conflicts and undoing changes |
+| 🌐 [`http`](src/http) | Theory: versions, state, and the limits of clients and servers |
+| 🔐 [`http-hands-on`](src/http-hands-on) | Build a reverse proxy that checks a JWT |
+| 📊 [`frontend-http-monitor`](src/frontend-http-monitor) | Build the dashboard in plain HTML, CSS and JavaScript, against a mock server |
+| 🚨 [`backend-http-monitor`](src/backend-http-monitor) | Build its server, with JWT, scheduled checks and alerts |
+| 💊 [`backend-morpheus`](src/backend-morpheus) | Build a Go server with a database and a second API. Not used this term |
 
-## Teaching assistants
+```mermaid
+flowchart LR
+    C[http-monitor.yaml<br>the contract]:::api
+    F[Homework 3<br>dashboard]:::front -->|follows| C
+    B[Homework 4<br>server]:::back -->|implements| C
+    F -.->|first| M[Mock server]:::mock
+    F ==>|in the end| B
+    classDef api fill:#7c3aed,stroke:#4c1d95,color:#fff
+    classDef front fill:#c2410c,stroke:#7c2d12,color:#fff
+    classDef back fill:#0369a1,stroke:#0c4a6e,color:#fff
+    classDef mock fill:#475569,stroke:#1e293b,color:#fff
+```
+
+[PLAN.md](PLAN.md) has the state and the deadline of each one this term.
+
+## 👥 Teaching assistants
 
 **Fall 2026 (پاییز ۱۴۰۵)**
 
@@ -28,72 +52,40 @@ Assignments currently in this repository:
 - Mohammad Hossein Shahbazi ([@mohammad8186](https://github.com/mohammad8186))
 - Sina Karimi ([@lazyboy81](https://github.com/lazyboy81))
 
-What the team is working on this term, and the state each assignment is in, is in [PLAN.md](PLAN.md).
+## 🛠️ Build it yourself
 
-## Reading the assignments
-
-Built PDFs for the current `main` are attached to the
-[`latest` release](../../releases/tag/latest) — no TeX toolchain needed.
-
-## How to build?
-
-The assignments are built with [TeX Live](https://tug.org/texlive/) (XeLaTeX,
-driven by `latexmk`) and [Pygments](https://pygments.org), which `minted` shells
-out to for code listings.
-
-### With a local TeX Live
-
-| Platform | Install |
-| --- | --- |
-| macOS | `brew install --cask mactex-no-gui` (or [MacTeX](https://tug.org/mactex/)) |
-| Debian/Ubuntu | `apt install texlive-full latexmk python3-pygments` |
-| Arch | `pacman -S texlive texlive-langarabic texlive-latexextra python-pygments` |
-| Any | [`install-tl`](https://tug.org/texlive/acquire-netinstall.html) with `scheme-full` |
-
-**TeX Live 2023 or newer is required.** The class asks `xepersian` for its
-Persian command aliases with the `localize` option, which was spelled
-`localise` up to TeX Live 2022.
-
-A minimal installation is not enough: the class needs `xepersian`, `minted`,
-`fvextra`, `geometry`, `hyperref` and `xcolor`. `scheme-full` is the path of
-least resistance; with a smaller scheme, install them with
-`tlmgr install xepersian minted fvextra`.
-
-Then:
-
-```bash
-make            # build every assignment into build/
-make list       # list the assignments
-make clean      # remove build artefacts
-```
-
-### With Docker
-
-No local TeX Live needed — this is also exactly what CI runs:
+With Docker, which is also what CI runs:
 
 ```bash
 docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest make
 ```
 
-Each assignment is written to `build/<assignment-name>.pdf`.
-
-## The shared look
-
-The shared look — palette, fonts, sectioning, listings, callout boxes, marks —
-comes from
-[latex-templates](https://github.com/1995parham-teaching/latex-templates),
-pulled in under `latex/` as a git subtree. `assignment.cls` adds only the cover
-page. To pick up a later version of it:
+Or with your own TeX Live, 2023 or newer:
 
 ```bash
-git subtree pull --prefix latex \
-  git@github.com:1995parham-teaching/latex-templates.git main --squash
+make                  # every assignment, into build/
+make build/http.pdf   # only one
+make list             # what there is
+make clean
 ```
 
-## Writing an assignment
+<details>
+<summary><b>Install TeX Live</b></summary>
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the template, the Persian macros, and
-the pull request workflow. The short version:
+| Platform | Command |
+| --- | --- |
+| macOS | `brew install --cask mactex-no-gui` |
+| Debian and Ubuntu | `apt install texlive-full latexmk python3-pygments` |
+| Arch | `pacman -S texlive texlive-langarabic texlive-latexextra python-pygments` |
+| Any | [`install-tl`](https://tug.org/texlive/acquire-netinstall.html) with `scheme-full` |
+
+A small installation also needs `tlmgr install xepersian minted fvextra`. [Pygments](https://pygments.org) colours the code.
+
+</details>
+
+## ✍️ Write an assignment
+
+Make `src/<name>/main.tex`, and `make` finds it by itself:
 
 ```latex
 \documentclass{../assignment}
@@ -108,10 +100,24 @@ the pull request workflow. The short version:
 
 \فهرست‌مطالب
 
+\قوانین
+
 \پایان‌ساز
 
 \end{document}
 ```
 
-in `src/<assignment-name>/main.tex`. The `Makefile` discovers it
-automatically — there is no build manifest to update.
+`\قوانین` prints the rules of the course. [CONTRIBUTING.md](CONTRIBUTING.md) has all the commands, and how a pull request goes.
+
+## 🎨 The shared look
+
+The colours, the fonts and the boxes come from [latex-templates](https://github.com/1995parham-teaching/latex-templates), as a `git subtree` under `latex/`. `assignment.cls` adds only what belongs to this course. To take a newer version:
+
+```bash
+git subtree pull --prefix latex \
+  https://github.com/1995parham-teaching/latex-templates.git main --squash
+```
+
+## 📄 License
+
+[GPL-3.0](LICENSE). The illustration in the banner was made with an image model.
