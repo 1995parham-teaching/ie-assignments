@@ -1,0 +1,45 @@
+% Everything that teaching-base gives a document, on one page.
+% Build it with `make example` from the root of the repository.
+\documentclass{article}
+\usepackage[a4paper, margin=2.2cm, top=2.7cm]{geometry}
+\usepackage[fontpath=../fonts/]{teaching-base}
+
+\title{نمونه}
+\author{پرهام الوانی}
+\runninghead{مهندسی اینترنت}
+\runningfoot{تمرین نمونه}
+
+\begin{document}
+
+\قسمت{یک سرور کوچک}
+\نمره{۱٫۵}
+
+برنامه‌ی زیر به هر درخواست یک پاسخ ثابت می‌دهد. آن را اجرا کنید و با یک مرورگر به آن وصل شوید.
+
+% A listing is left to right, so it goes inside latin.
+\begin{latin}
+\begin{minted}{go}
+http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprintln(w, "salam")
+})
+http.ListenAndServe(":8080", nil)
+\end{minted}
+\end{latin}
+
+\begin{نکته}
+  پیش از اجرا مطمئن شوید که برنامه‌ی دیگری از این درگاه استفاده نمی‌کند.
+\end{نکته}
+
+\begin{راهنمایی}
+  برای دیدن درخواست و پاسخ می‌توانید از ابزار توسعه‌ی مرورگر کمک بگیرید.
+\end{راهنمایی}
+
+\begin{امتیازی}
+  کاری کنید که سرور نام کاربر را از آدرس بخواند و به او سلام کند.
+\end{امتیازی}
+
+\begin{پاسخ}
+  این بخش فقط در نسخه‌ی تصحیح دیده می‌شود.
+\end{پاسخ}
+
+\end{document}
