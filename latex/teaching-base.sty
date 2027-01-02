@@ -19,7 +19,7 @@
 %   accent    the accent colour, as a six digit hex    (default 2457C5)
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{teaching-base}[2026/08/25 v1.0 shared base for course documents]
+\ProvidesPackage{teaching-base}[2027/01/02 v1.1 shared base for course documents]
 
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=tb, prefix=tb@}
@@ -193,6 +193,9 @@
     enhanced, breakable, boxrule=0pt, arc=2pt, left=8pt, right=8pt,
     top=6pt, bottom=6pt, borderline west={2.5pt}{0pt}{#1},
     colback=#1!7, coltitle=#1, fonttitle=\bfseries,
+    % without this the title sits on a dark bar, the default of tcolorbox
+    colbacktitle=#1!7, toptitle=5pt, bottomtitle=-2pt,
+    titlerule=0pt, colframe=#1!7,
   },
 }
 
